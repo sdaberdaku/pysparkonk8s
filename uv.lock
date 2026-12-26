@@ -223,7 +223,7 @@ source = { editable = "." }
 dependencies = [
     { name = "apache-airflow" },
     { name = "apache-airflow-providers-apache-spark", version = "6.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "apache-airflow-providers-apache-spark", version = "6.3.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "apache-airflow-providers-apache-spark", version = "6.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "apache-airflow-providers-cncf-kubernetes", version = "10.23.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "apache-airflow-providers-cncf-kubernetes", version = "10.25.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pyspark" },
@@ -424,7 +424,7 @@ wheels = [
 
 [[package]]
 name = "apache-airflow-providers-apache-spark"
-version = "6.3.4"
+version = "6.4.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -448,9 +448,9 @@ dependencies = [
     { name = "requests" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/63/94/4c92977e234a9afd05456d116b8dae9add5a525b5d93792190582cc0d45e/apache_airflow_providers_apache_spark-6.3.4.tar.gz", hash = "sha256:c7154d3b1c5c27367d8ac2891cc04ef97bdcaaaac4c1bee4d705c0b7d616ca88", size = 166116, upload-time = "2026-10-24T18:48:39.157Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c7/93/55386dade7892e754bfb744d6af2053a491e4f46b065199d5554ee835351/apache_airflow_providers_apache_spark-6.4.0.tar.gz", hash = "sha256:27b48db7ae2f19f5c97c126d900f073e60655cb9b9586c1b6fcc59d177cd18f0", size = 170519, upload-time = "2026-12-08T20:00:23.253Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/e8/d56e68e1dcbd421cc99954b09398844569c39d5b3c67a763e5e94aff0585/apache_airflow_providers_apache_spark-6.3.4-py3-none-any.whl", hash = "sha256:ee20e90549844c0c734c36420c426ed9ee7c259df60625b34435123727c99175", size = 63246, upload-time = "2026-10-24T18:48:08.557Z" },
+    { url = "https://files.pythonhosted.org/packages/57/53/3b5c3ead46a1050ef94b6ca174545c058ab8ec4d8a7f49e84ad8ca0a7341/apache_airflow_providers_apache_spark-6.4.0-py3-none-any.whl", hash = "sha256:a7a820bfe73c0eed036abe888345aa06af846141627c0c7c87e795fa02010360", size = 64390, upload-time = "2026-12-08T19:59:42.21Z" },
 ]
 
 [[package]]
