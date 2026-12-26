@@ -187,6 +187,18 @@ wheels = [
 ]
 
 [[package]]
+name = "aiohttp-retry"
+version = "2.9.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiohttp" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9d/61/ebda4d8e3d8cfa1fd3db0fb428db2dd7461d5742cea35178277ad180b033/aiohttp_retry-2.9.1.tar.gz", hash = "sha256:8eb75e904ed4ee5c2ec242fefe85bf04240f685391c4879d8f541d6028ff01f1", size = 13608, upload-time = "2024-11-06T10:44:54.574Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1a/99/84ba7273339d0f3dfa57901b846489d2e5c2cd731470167757f1935fffbd/aiohttp_retry-2.9.1-py3-none-any.whl", hash = "sha256:66d2759d1921838256a05a3f80ad7e724936f083e35be5abb5e16eed6be6dc54", size = 9981, upload-time = "2024-11-06T10:44:52.917Z" },
+]
+
+[[package]]
 name = "aiosignal"
 version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
@@ -225,7 +237,7 @@ dependencies = [
     { name = "apache-airflow-providers-apache-spark", version = "6.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "apache-airflow-providers-apache-spark", version = "6.3.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "apache-airflow-providers-cncf-kubernetes", version = "10.23.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "apache-airflow-providers-cncf-kubernetes", version = "10.25.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "apache-airflow-providers-cncf-kubernetes", version = "12.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pyspark" },
     { name = "pyyaml" },
 ]
@@ -466,7 +478,7 @@ dependencies = [
     { name = "apache-airflow-providers-common-compat", version = "1.20.0", source = { registry = "https://pypi.org/simple" } },
     { name = "asgiref", version = "3.12.1", source = { registry = "https://pypi.org/simple" } },
     { name = "cryptography" },
-    { name = "kubernetes" },
+    { name = "kubernetes", version = "36.0.3", source = { registry = "https://pypi.org/simple" } },
     { name = "kubernetes-asyncio" },
     { name = "urllib3" },
 ]
@@ -477,7 +489,7 @@ wheels = [
 
 [[package]]
 name = "apache-airflow-providers-cncf-kubernetes"
-version = "10.25.0"
+version = "12.1.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -499,13 +511,14 @@ dependencies = [
     { name = "apache-airflow-providers-common-compat", version = "1.23.0", source = { registry = "https://pypi.org/simple" } },
     { name = "asgiref", version = "3.13.0", source = { registry = "https://pypi.org/simple" } },
     { name = "cryptography" },
-    { name = "kubernetes" },
+    { name = "kubernetes", version = "37.0.1", source = { registry = "https://pypi.org/simple" } },
     { name = "kubernetes-asyncio" },
+    { name = "python-slugify" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ef/1e/c3aca665583483cf86c7a5d80f2fe436257846751ba02427d6a9d7fce422/apache_airflow_providers_cncf_kubernetes-10.25.0.tar.gz", hash = "sha256:134809a37537cedf05cd6d60c51b64cd1df430c29e289786214d33307b27accf", size = 546853, upload-time = "2026-10-24T18:48:42.295Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ef/ea/2fc4b4653a1e542b68265e088bd5dd066ea9895c55ebe1e1a130fe047bea/apache_airflow_providers_cncf_kubernetes-12.1.0.tar.gz", hash = "sha256:17ffc41584463f1ae894fab96ac403da0175a310738efed6185cac63da6a4111", size = 589793, upload-time = "2026-12-23T23:33:31.923Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/e3/342cf7ca2d35337c2221a13a2084d49714df2880db568e593297235d8bb9/apache_airflow_providers_cncf_kubernetes-10.25.0-py3-none-any.whl", hash = "sha256:6644520fcfec8b16c271602bfe0492848857261a48885e83ae4477e1da662d74", size = 200313, upload-time = "2026-10-24T18:48:11.805Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/0d/aabd9525eacc2f4a4ae85d33cbfb4eea1c7b98cd858fdd03d975ce6de799/apache_airflow_providers_cncf_kubernetes-12.1.0-py3-none-any.whl", hash = "sha256:6ff32792ce50129eda65cc405d5bfebf59c665bbe5d6d394899410fd442315ea", size = 217909, upload-time = "2026-12-23T23:32:43.982Z" },
 ]
 
 [[package]]
@@ -1960,6 +1973,9 @@ wheels = [
 name = "kubernetes"
 version = "36.0.3"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11'",
+]
 dependencies = [
     { name = "aiohttp" },
     { name = "certifi" },
@@ -1975,6 +1991,43 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ca/57/b07b96353f902aa1bdbe00e878e3a12a137977d03a962479785576aa8ec9/kubernetes-36.0.3.tar.gz", hash = "sha256:36993ed25ce59b789c9341473a228fcf268504a2fec7c2b2b1531d73072e5ce7", size = 2337528, upload-time = "2026-07-13T20:38:12.128Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5b/30/a96d47df739689ac0001ade0afefc16e3b477fc2fb426b568515fdc8afce/kubernetes-36.0.3-py2.py3-none-any.whl", hash = "sha256:8fde9241c4b298e6374a069dcf728359b4e72c2fb29489a975ba4e1c047cf10f", size = 4618066, upload-time = "2026-07-13T20:38:10.172Z" },
+]
+
+[[package]]
+name = "kubernetes"
+version = "37.0.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "aiohttp" },
+    { name = "aiohttp-retry" },
+    { name = "certifi" },
+    { name = "durationpy" },
+    { name = "pydantic" },
+    { name = "python-dateutil" },
+    { name = "pyyaml" },
+    { name = "requests" },
+    { name = "requests-oauthlib" },
+    { name = "typing-extensions" },
+    { name = "urllib3" },
+    { name = "websocket-client" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b9/c3/efd33fa9ae254ecdc35ebc128f99e8034d5a5a8c625f92e5d2173f929b53/kubernetes-37.0.1.tar.gz", hash = "sha256:e41db0a95615c2388680a2d556df33fd0f27a5717c9b5df5857e475c196c2f10", size = 3358265, upload-time = "2026-10-09T17:13:41.072Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8a/de/ac1904ac7fb651426e5698f56a268669a1ca3d63378629bacbf057b25e75/kubernetes-37.0.1-py2.py3-none-any.whl", hash = "sha256:a313a482361506340b5972cabaf20a7ee16ec8713e73325bf699b783a40464a9", size = 7511310, upload-time = "2026-10-09T17:13:38.933Z" },
 ]
 
 [[package]]
